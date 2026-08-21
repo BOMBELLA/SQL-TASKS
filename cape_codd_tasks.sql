@@ -1,0 +1,98 @@
+SELECT SKU and SKU_DESCRIPTION
+FROM INVENTORY;
+
+SELECT SKU_DESCRIPTION and SKU
+FROM INVENTORY;
+
+SELECT WarehouseID
+FROM INVENTORY;
+
+SELECT distinct WarehouseID
+FROM INVENTORY;
+
+SELECT WarehouseID,SKU,SKU_Description,QuantityOnHand,QuantityOnOrder
+FROM INVENTORY;
+
+SELECT *
+FROM INVENTORY;
+
+SELECT *
+FROM INVENTORY
+WHERE QuantityOnHand > 0;
+
+SELECT SKU and SKU_DESCRIPTION
+FROM INVENTORY
+WHERE QuantityOnOrder = 0;
+
+
+SELECT SKU ,SKU_DESCRIPTION,WarehouseID
+FROM INVENTORY
+WHERE QuantityOnOrder = 0
+ORDER BY WarehouseID ASC;
+
+SELECT SKU ,SKU_DESCRIPTION,WarehouseID
+FROM INVENTORY
+WHERE QuantityOnOrder > 0
+ORDER BY WarehouseID DESC,SKU ASC;
+
+SELECT SKU ,SKU_DESCRIPTION,WarehouseID
+FROM INVENTORY
+WHERE QuantityOnOrder = 0 OR QuantityOnOrder > 0
+ORDER BY WarehouseID DESC, SKU ASC;
+
+SELECT SKU ,SKU_DESCRIPTION,WarehouseID
+FROM INVENTORY
+WHERE QuantityOnOrder = 0 OR QuantityOnOrder = 0
+ORDER BY WarehouseID DESC, SKU ASC;
+
+SELECT SKU ,SKU_DESCRIPTION,WarehouseID
+FROM INVENTORY
+WHERE QuantityOnOrder > 1 AND QuantityOnOrder < 10;
+
+SELECT SKU ,SKU_DESCRIPTION,WarehouseID
+FROM INVENTORY
+WHERE QuantityOnHand BETWEEN 1 AND 10;
+
+SELECT DISTINCT SKU, SKU_DESCRIPTION
+FROM INVENTORY
+WHERE SKU_Description LIKE "%Half-Done";
+
+SELECT DISTINCT SKU, SKU_DESCRIPTION
+FROM INVENTORY
+WHERE SKU_Description LIKE "%Climb%";
+
+SELECT DISTINCT SKU, SKU_Description
+FROM SKU_DATA
+WHERE SKU_Description LIKE '__d%';
+
+SELECT COUNT(QuantityOnHand) AS CountQuantityOnHand,
+       SUM(QuantityOnHand) AS TotalQuantityOnHand,
+       AVG(QuantityOnHand) AS AverageQuantityOnHand,
+       MIN(QuantityOnHand) AS MinimumQuantityOnHand,
+       MAX(QuantityOnHand) AS MaximumQuantityOnHand
+FROM INVENTORY;
+
+SELECT COUNT(QuantityOnHand)
+FROM INVENTORY;
+
+SELECT WarehouseID,
+       SUM(QuantityOnHand) AS TotalItemsOnHand
+FROM INVENTORY
+GROUP BY WarehouseID
+ORDER BY TotalItemsOnHand DESC;
+
+
+SELECT WarehouseID,
+       SUM(QuantityOnHand) AS TotalItemsOnHandLT3
+FROM INVENTORY
+WHERE QuantityOnHand < 3
+GROUP BY WarehouseID
+ORDER BY TotalItemsOnHandLT3 DESC;
+
+SELECT WarehouseID,
+       SUM(QuantityOnHand) AS TotalItemsOnHandLT3
+FROM INVENTORY
+WHERE QuantityOnHand < 3
+GROUP BY WarehouseID
+HAVING COUNT(SKU) < 2
+ORDER BY TotalItemsOnHandLT3 DESC;
